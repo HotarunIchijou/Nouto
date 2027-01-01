@@ -248,24 +248,27 @@ class MainFragment : BaseFragment(R.layout.fragment_main) {
     }
 
     private fun openNoteFragment(noteId: Int?) {
+        val navController = findNavController()
+        val action = MainFragmentDirections.actionMainFragmentToNoteFragment(noteId ?: -1)
+        if (navController.currentDestination?.getAction(action.actionId) == null) return
         TransitionManager.endTransitions(binding.root.parent as ViewGroup)
-        findNavController().navigate(
-            MainFragmentDirections.actionMainFragmentToNoteFragment(noteId ?: -1)
-        )
+        navController.navigate(action)
     }
 
     private fun openTrashFragment() {
+        val navController = findNavController()
+        val action = MainFragmentDirections.actionMainFragmentToTrashFragment()
+        if (navController.currentDestination?.getAction(action.actionId) == null) return
         TransitionManager.endTransitions(binding.root.parent as ViewGroup)
-        findNavController().navigate(
-            MainFragmentDirections.actionMainFragmentToTrashFragment()
-        )
+        navController.navigate(action)
     }
 
     private fun openSettingsFragment() {
+        val navController = findNavController()
+        val action = MainFragmentDirections.actionMainFragmentToSettingsMainFragment()
+        if (navController.currentDestination?.getAction(action.actionId) == null) return
         TransitionManager.endTransitions(binding.root.parent as ViewGroup)
-        findNavController().navigate(
-            MainFragmentDirections.actionMainFragmentToSettingsMainFragment()
-        )
+        navController.navigate(action)
     }
 
     private fun setupLayoutMode() {
